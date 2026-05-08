@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>陈汉升带你玩转南京工业大学 · NJTECH Romantic Tour</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --pink-soft: #FCE4EC;
+      --pink-mid: #F8BBD0;
+      --pink-deep: #E91E63;
+      --blue-soft: #E0F7FA;
+      --blue-mid: #80DEEA;
+      --blue-deep: #006064;
+      --gold: #D4AF37;
+      --white: #FFFFFF;
+      --text-dark: #2C3E50;
+      --text-mid: #546E7A;
+      --glass-bg: rgba(255, 255, 255, 0.65);
+      --glass-border: rgba(255, 255, 255, 0.5);
+      --shadow-soft: 0 25px 45px rgba(0, 0, 0, 0.08);
+      --shadow-card: 0 20px 35px rgba(233, 30, 99, 0.08), 0 8px 15px rgba(0, 0, 0, 0.05);
+      --radius-xl: 56px;
+      --radius-lg: 40px;
+      --radius-md: 28px;
+      --radius-sm: 20px;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+      background: linear-gradient(145deg, #F9E7EC 0%, #FDE8F0 25%, #F3E5F5 50%, #E8EAF6 75%, #E0F7FA 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      color: var(--text-dark);
+      line-height: 1.7;
+      overflow-x: hidden;
+      position: relative;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 飘落花瓣 */
+    .petal-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: hidden; }
+    .petal {
+      position: absolute; top: -80px; opacity: 0.65;
+      animation: petalFall linear infinite; will-change: transform;
+    }
+    @keyframes petalFall {
+      0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0.7; }
+      25% { transform: translateY(25vh) rotate(90deg) scale(1.1); opacity: 0.9; }
+      50% { transform: translateY(50vh) rotate(180deg) scale(0.9); opacity: 0.6; }
+      75% { transform: translateY(75vh) rotate(270deg) scale(1.05); opacity: 0.75; }
+      100% { transform: translateY(105vh) rotate(360deg) scale(0.75); opacity: 0; }
+    }
+
+    /* 极光背景 */
+    .aurora-bg {
+      position: fixed; top: -30%; left: -20%; width: 140%; height: 160%;
+      background: radial-gradient(ellipse at 30% 20%, rgba(255, 182, 193, 0.25) 0%, transparent 55%),
+                  radial-gradient(ellipse at 70% 60%, rgba(129, 212, 250, 0.2) 0%, transparent 55%),
+                  radial-gradient(ellipse at 50% 80%, rgba(255, 215, 0, 0.08) 0%, transparent 50%);
+      filter: blur(80px); pointer-events: none; z-index: 0;
+      animation: auroraDrift 20s ease-in-out infinite alternate;
+    }
+    @keyframes auroraDrift {
+      0% { transform: translate(-5%, -3%) scale(1); }
+      100% { transform: translate(5%, 3%) scale(1.08); }
+    }
+
+    .main-container { position: relative; z-index: 2; max-width: 1100px; margin: 0 auto; padding: 22px 20px 30px; }
+
+    /* 头部卡片 */
+    .header-card {
+      background: var(--glass-bg); backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px);
+      border: 1px solid var(--glass-border); border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-soft); padding: 38px 30px 32px; text-align: center;
+      margin-bottom: 26px; position: relative; overflow: hidden;
+    }
+    .header-card::before {
+      content: ''; position: absolute; top: -60px; right: -60px; width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(255,182,193,0.3) 0%, transparent 70%);
+      border-radius: 50%; pointer-events: none;
+    }
+    .header-badge {
+      display: inline-block; background: linear-gradient(135deg, var(--pink-deep), #AD1457);
+      color: white; padding: 8px 24px; border-radius: 50px; font-size: 0.8rem;
+      font-weight: 600; letter-spacing: 4px; margin-bottom: 18px;
+      box-shadow: 0 8px 18px rgba(233, 30, 99, 0.25);
+    }
+    .header-card h1 {
+      font-size: clamp(2rem, 6vw, 2.8rem); font-weight: 700;
+      background: linear-gradient(135deg, #AD1457, #E91E63, #006064);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; margin-bottom: 10px; letter-spacing: 2px; line-height: 1.3;
+    }
+    .header-card .subtitle { font-size: 1rem; color: var(--text-mid); letter-spacing: 3px; font-weight: 400; }
+    .header-card .motto { margin-top: 14px; font-style: italic; color: #AD1457; font-weight: 500; letter-spacing: 1px; font-size: 0.95rem; }
+
+    /* 场景导航 */
+    .scene-nav {
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 28px;
+      background: var(--glass-bg); backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px);
+      border: 1px solid var(--glass-border); border-radius: var(--radius-lg);
+      padding: 18px 20px; box-shadow: var(--shadow-soft);
+    }
+    .nav-chip {
+      background: transparent; color: var(--text-mid); border: 1.5px solid rgba(180, 180, 180, 0.5);
+      padding: 12px 18px; border-radius: 50px; cursor: pointer; font-size: 0.82rem;
+      font-weight: 500; letter-spacing: 1px; transition: all 0.25s ease;
+      backdrop-filter: blur(10px); white-space: nowrap;
+    }
+    .nav-chip:hover { border-color: var(--pink-mid); color: var(--pink-deep); background: rgba(255, 182, 193, 0.15); transform: translateY(-2px); }
+    .nav-chip.active {
+      background: linear-gradient(135deg, #E91E63, #AD1457); color: white;
+      border-color: transparent; font-weight: 600; box-shadow: 0 10px 22px rgba(233, 30, 99, 0.3);
+    }
+
+    /* 双栏 */
+    .tour-stage { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 26px; }
+    @media (max-width: 850px) { .tour-stage { grid-template-columns: 1fr; } .header-card h1 { font-size: 1.8rem; } }
+
+    /* 图片卡 */
+    .image-card {
+      background: var(--glass-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border); border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card); overflow: hidden; position: relative;
+      aspect-ratio: 4 / 3; min-height: 320px; transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .image-card:hover { transform: translateY(-6px); box-shadow: 0 30px 50px rgba(233, 30, 99, 0.12); }
+    .scene-img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.7s ease; }
+    .image-card:hover .scene-img { transform: scale(1.04); }
+
+    /* 陈汉升导游叠加层 */
+    .guide-overlay {
+      position: absolute; bottom: 18px; left: 18px; z-index: 10; pointer-events: none;
+      display: flex; align-items: flex-end; gap: 10px;
+      animation: guideFloat 4s ease-in-out infinite;
+    }
+    @keyframes guideFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .guide-avatar {
+      width: 70px; height: 70px; border-radius: 50%; object-fit: cover;
+      border: 3px solid white; box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+      background: linear-gradient(145deg, #1E293B, #0F172A);
+      transition: all 0.3s;
+    }
+    /* 如果图片加载失败，用CSS伪元素画一个教父风头像 */
+    .guide-avatar-fallback {
+      width: 70px; height: 70px; border-radius: 50%; border: 3px solid white;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+      background: linear-gradient(145deg, #2C3E50, #1A252F);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; color: white; position: relative;
+    }
+    .guide-avatar-fallback::after {
+      content: ''; position: absolute; top: 6px; left: 12px;
+      width: 16px; height: 10px; background: rgba(255,255,255,0.2);
+      border-radius: 50%; transform: rotate(-20deg);
+    }
+
+    .speech-bubble {
+      background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(15px);
+      color: var(--text-dark); padding: 14px 18px; border-radius: 24px 24px 24px 6px;
+      font-size: 0.85rem; font-weight: 500; max-width: 240px;
+      box-shadow: 0 16px 30px rgba(0,0,0,0.15); border: 1px solid rgba(255,255,255,0.7);
+      line-height: 1.5; letter-spacing: 0.3px; animation: fadeInUp 0.6s ease;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 描述卡 */
+    .desc-card {
+      background: var(--glass-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border); border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card); padding: 32px 28px; display: flex;
+      flex-direction: column; justify-content: center; overflow-y: auto; max-height: 500px;
+    }
+    .desc-icon { font-size: 2.8rem; margin-bottom: 18px; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.1)); }
+    .desc-title { font-size: 2rem; font-weight: 700; color: #AD1457; margin-bottom: 4px; letter-spacing: 1px; }
+    .desc-subtitle { font-size: 0.78rem; color: var(--text-mid); letter-spacing: 3px; margin-bottom: 16px; text-transform: uppercase; }
+    .desc-text { font-size: 0.98rem; color: #37474F; line-height: 1.9; margin-bottom: 18px; }
+    .quote-box {
+      background: linear-gradient(135deg, rgba(255,182,193,0.2), rgba(129,212,250,0.15));
+      border-left: 4px solid var(--pink-deep); padding: 16px 20px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0; color: #880E4F;
+      font-weight: 500; font-size: 0.92rem; margin: 12px 0 18px;
+    }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .tag {
+      background: rgba(255,255,255,0.6); border: 1px solid rgba(233,30,99,0.25);
+      padding: 6px 16px; border-radius: 50px; font-size: 0.72rem;
+      font-weight: 500; color: #AD1457; letter-spacing: 1px;
+    }
+
+    /* 底部栏 */
+    .control-bar {
+      background: var(--glass-bg); backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px);
+      border: 1px solid var(--glass-border); border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft); padding: 16px 24px; display: flex;
+      align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+      font-size: 0.82rem; color: var(--text-mid);
+    }
+    .btn-music {
+      background: linear-gradient(135deg, #E91E63, #AD1457); color: white; border: none;
+      padding: 10px 20px; border-radius: 50px; cursor: pointer; font-weight: 600;
+      letter-spacing: 2px; font-size: 0.78rem; transition: all 0.3s ease;
+      box-shadow: 0 8px 18px rgba(233,30,99,0.25);
+    }
+    .btn-music:hover { transform: translateY(-2px); }
+    .btn-music.playing { background: linear-gradient(135deg, #006064, #004D40); }
+    .page-dots { display: flex; gap: 6px; align-items: center; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(180,180,180,0.5); transition: all 0.3s; }
+    .dot.active-dot { background: var(--pink-deep); width: 24px; border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <div class="aurora-bg"></div>
+  <div class="petal-container" id="petalContainer"></div>
+
+  <!-- 背景音乐：薛之谦《认真的雪》 -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="https://music.163.com/song/media/outer/url?id=167870.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="main-container">
+    <header class="header-card">
+      <span class="header-badge">🌸 NJTECH CAMPUS TOUR 🌸</span>
+      <h1>陈汉升带你玩转南京工业大学</h1>
+      <p class="subtitle">—— 浪漫校园 · 沉浸式探索 ——</p>
+      <p class="motto">明德 · 厚学 · 沉毅 · 笃行</p>
+    </header>
+
+    <nav class="scene-nav" id="navBar">
+      <button class="nav-chip active" data-index="0">🏯 天宝阁</button>
+      <button class="nav-chip" data-index="1">🎵 音乐台</button>
+      <button class="nav-chip" data-index="2">📚 逸夫图书馆</button>
+      <button class="nav-chip" data-index="3">🏛️ 沉毅广场</button>
+      <button class="nav-chip" data-index="4">🌊 镜湖</button>
+      <button class="nav-chip" data-index="5">🏟️ 行健体育馆</button>
+    </nav>
+
+    <div class="tour-stage">
+      <div class="image-card" id="imageCard">
+        <img class="scene-img" id="sceneImage" src="tianbaoge.jpg" alt="校园实景"
+             onerror="this.onerror=null; this.src='https://picsum.photos/seed/njtech01/800/600';">
+        <div class="guide-overlay">
+          <!-- 陈汉升头像：优先加载 hanhan.png，失败则显示备用头像 -->
+          <img class="guide-avatar" id="guideAvatar" src="hanhan.png" alt="陈汉升"
+               onerror="this.onerror=null; this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="guide-avatar-fallback" style="display:none;">🧑‍🎓</div>
+          <div class="speech-bubble" id="speechBubble">学弟学妹们好！我是陈汉升，南工大最值得打卡的地方，跟我来~</div>
+        </div>
+      </div>
+
+      <div class="desc-card" id="descCard">
+        <span class="desc-icon" id="descIcon">🏯</span>
+        <h2 class="desc-title" id="descTitle">天宝阁</h2>
+        <p class="desc-subtitle" id="descSubtitle">TIANBAO TOWER · 校园制高点</p>
+        <p class="desc-text" id="descText">天宝阁是南京工业大学江浦校区的地标性建筑，总高度60余米，为校区制高点及观光地标。建筑呈塔状结构，共五层：一层设校史馆及变电站，馆内陈列校史沿革、微缩校园模型及无人机体验装置；二层为临时展厅。登上天宝阁最顶层，整个校园的美景尽收眼底，北邻老山、远眺长江。</p>
+        <div class="quote-box" id="quoteBox">"站在南工大最高处俯瞰整个校园，老山的轮廓和长江的反光尽收眼底。这儿风景好，视野开阔，是个带人来看夜景的好地方——不过别多想，我就是单纯觉得这里好看。"</div>
+        <div class="tag-row" id="tagRow"><span class="tag">#地标建筑</span><span class="tag">#校史馆</span><span class="tag">#观景台</span><span class="tag">#必打卡</span></div>
+      </div>
+    </div>
+
+    <div class="control-bar">
+      <div class="music-ctrl">
+        <span>🎵 薛之谦《认真的雪》</span>
+        <button class="btn-music" id="btnMusic" onclick="toggleMusic()">▶ 播放</button>
+      </div>
+      <div class="page-dots" id="pageDots">
+        <span class="dot active-dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      </div>
+      <span style="color:#AD1457; font-weight:500;">南工大新生导览 v2026</span>
+    </div>
+  </div>
+
+  <script>
+    // 场景数据（使用真实图片文件名）
+    const scenes = [
+      { name:'天宝阁', subtitle:'TIANBAO TOWER · 校园制高点', icon:'🏯',
+        desc:'天宝阁是南京工业大学江浦校区的地标性建筑，总高度60余米，为校区制高点及观光地标。建筑呈塔状结构，共五层：一层设校史馆及变电站，馆内陈列校史沿革、微缩校园模型及无人机体验装置；二层为临时展厅。登上天宝阁最顶层，整个校园的美景尽收眼底，北邻老山、远眺长江，中央森林公园亦是观景地点。天宝阁四面外端均饰有金色金属制南京工业大学校徽，在阳光照射下熠熠生辉。',
+        quote:'站在南工大最高处俯瞰整个校园，老山的轮廓和长江的反光尽收眼底。这儿风景好，视野开阔，是个带人来看夜景的好地方——不过别多想，我就是单纯觉得这里好看。',
+        tags:['#地标建筑','#校史馆','#观景台','#必打卡'], img:'tianbaoge.jpg' },
+      { name:'音乐台', subtitle:'MUSIC STAGE · 紫藤花开的浪漫', icon:'🎵',
+        desc:'音乐台是南工大最"浪漫"的地方，设计美观，周边遍植樱花树和紫藤萝。每年4月，紫藤盛放，满树紫藤花一泻如瀑，绮丽而又婉约。音乐台是各种社团举办活动的首选地——舞蹈社在这里展示过完美的舞蹈，校园歌手在这里引吭高歌，"周末艺苑"的露天电影等活动吸引大批学子驻足。外缘紫藤环绕，绿茵草坪与阶梯交替着延展而下，宛若奏响校乐的线谱。团支部风采展示、音乐节演出、校园十佳歌手海选……常常连楼梯上都站满了观众，人山人海。',
+        quote:'紫藤花开的时候坐在这里，弹着吉他唱着歌，整个校园都是青春的味道。如果你也喜欢音乐，我们可以一起在这里听场露天演出，我认识吉他社的社长。',
+        tags:['#紫藤花','#露天电影','#社团活动','#网红打卡'], img:'yinyuetai.jpg' },
+      { name:'逸夫图书馆', subtitle:'YIFU LIBRARY · 知识的殿堂', icon:'📚',
+        desc:'逸夫图书馆是一所现代化的信息中心，馆舍总面积24800平方米，馆藏中外文图书231万册，中外文电子图书211万册，中外文电子期刊3.7万种，中外文数据库112个。馆内有各类借阅室、电子阅览室、多媒体教室、会议室及大型多功能报告厅，阅览座位3641席，图书馆周开放时间98小时。这里向来是南工大学子最爱的学习圣地，也是承载着毕业学子最深刻记忆的地方。人文灰、象牙白、状元红、生命绿——逸夫图书馆有着独特的气质风骨。',
+        quote:'期末考试周的时候，图书馆座位比什么都难抢。不过我知道三楼靠窗那排位置采光最好——如果你来了找不到座，记得提前跟我说，我帮你占个位。',
+        tags:['#图书馆','#自习圣地','#百万藏书','#学霸聚集'], img:'yifu_library.jpg' },
+      { name:'沉毅广场', subtitle:'CHENYI PLAZA · 百年学府之魂', icon:'🏛️',
+        desc:'沉毅广场陈设的青铜鼎为江苏省政府祝贺我校办学百年所赠，象征我校踏实严谨的学风与雄厚的科研实力。南京工业大学肇始于三江师范学堂和同济医工学堂，具有百年办学历史，是首批入选国家"高等学校创新能力提升计划"（2011计划）的14所高校之一。"明德 厚学 沉毅 笃行"的校训激励着一代代南工大人艰苦奋斗，砥砺前行。阳光洒向沉毅广场，光影与古鼎交织，爬山虎在白色的墙面穿梭——夜晚轮滑社的少年在此起舞，薪火相承，朝气勃勃。',
+        quote:'百年学府的底蕴，就沉淀在这沉毅广场的青铜鼎里。对了，傍晚时分这里的夕阳特别美，金色的光洒在鼎上，很适合拍照——我手机里存了好几张，改天发你看看。',
+        tags:['#百年校史','#青铜鼎','#校训','#2011计划'], img:'chenyi_plaza.jpg' },
+      { name:'镜湖', subtitle:'JINGHU LAKE · 校园明珠', icon:'🌊',
+        desc:'镜湖是南工大风景独好的一隅，一波清泉一汪池水，西边是梧桐成荫的大道，东边是鲜花盛开的"仙林"。青翠的绿色环绕，似乎四季都能在这里捕捉到一抹春意。夏天，镜湖里的荷花开的潇潇洒洒；秋天，长廊里的桂花香气迎面扑来。天宝阁的水源便来自老山冷泉，经截流后汲至水塔，再流入镜湖，从镜湖进行梯级截流，流进学校的整个角落。溢清同济湖与镜湖相连，构成校园水系的重要部分。',
+        quote:'傍晚绕着镜湖走一圈，荷花开得正好，晚风吹过湖面。这条路我走过无数遍了，但总觉得少个人一起看。单身的朋友注意了，这条散步路线我亲测有效，氛围感拉满。',
+        tags:['#镜湖','#荷花','#散步','#校园水系'], img:'jinghu_lake.jpg' },
+      { name:'行健体育馆', subtitle:'XINGJIAN GYMNASIUM · 活力主场', icon:'🏟️',
+        desc:'行健体育馆是南京工业大学"最有气势"的室内运动场地。推门而至，迎面就是那一大块空场地，放上篮球架，就是两块完整的篮球场；放上垫子，还能变身标准的跆拳道场地，地下一层还有一个健身房。几乎每一年的毕业典礼和迎新晚会都在此举办，新征程在这里开启，梦想在这里起飞。长长的塑胶跑道中央一片绿草如茵，意气风发的白衣少年肆意奔跑，汗珠被阳光照得闪烁——这里充满着朝气与活力。',
+        quote:'体育馆不只是运动的地方，毕业典礼、迎新晚会都在这里举行。学弟们多来这里跑跑，学妹们想来看球赛的话，记得给我们院队加油——我们队实力还可以的。',
+        tags:['#体育馆','#毕业典礼','#篮球场','#健身房'], img:'xingjian_gym.jpg' }
+    ];
+
+    let currentIndex = 0;
+    let musicPlaying = false;
+    const bgMusic = document.getElementById('bgMusic');
+    const btnMusic = document.getElementById('btnMusic');
+    const sceneImage = document.getElementById('sceneImage');
+    const speechBubble = document.getElementById('speechBubble');
+    const descIcon = document.getElementById('descIcon');
+    const descTitle = document.getElementById('descTitle');
+    const descSubtitle = document.getElementById('descSubtitle');
+    const descText = document.getElementById('descText');
+    const quoteBox = document.getElementById('quoteBox');
+    const tagRow = document.getElementById('tagRow');
+    const navChips = document.querySelectorAll('.nav-chip');
+    const dots = document.querySelectorAll('.dot');
+
+    function updateScene(index) {
+      const s = scenes[index];
+      currentIndex = index;
+      sceneImage.src = s.img;
+      sceneImage.onerror = function(){ this.src = 'https://picsum.photos/seed/njtech0'+(index+1)+'/800/600'; };
+      speechBubble.textContent = s.quote;
+      descIcon.textContent = s.icon;
+      descTitle.textContent = s.name;
+      descSubtitle.textContent = s.subtitle;
+      descText.textContent = s.desc;
+      quoteBox.textContent = `"${s.quote}"`;
+      tagRow.innerHTML = s.tags.map(t => `<span class="tag">${t}</span>`).join('');
+      navChips.forEach(c => c.classList.toggle('active', parseInt(c.dataset.index) === index));
+      dots.forEach((d,i) => d.classList.toggle('active-dot', i === index));
+      // 重新触发对话气泡动画
+      speechBubble.style.animation = 'none';
+      void speechBubble.offsetHeight;
+      speechBubble.style.animation = 'fadeInUp 0.6s ease';
+    }
+
+    navChips.forEach(chip => {
+      chip.addEventListener('click', function(){
+        const idx = parseInt(this.dataset.index);
+        if(idx !== currentIndex) updateScene(idx);
+      });
+    });
+
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'ArrowRight'){ e.preventDefault(); updateScene((currentIndex+1)%scenes.length); }
+      else if(e.key === 'ArrowLeft'){ e.preventDefault(); updateScene((currentIndex-1+scenes.length)%scenes.length); }
+      else if(e.key === ' '){ e.preventDefault(); toggleMusic(); }
+    });
+
+    let touchStartX = 0;
+    document.getElementById('imageCard').addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; });
+    document.getElementById('imageCard').addEventListener('touchend', e => {
+      const diff = touchStartX - e.changedTouches[0].screenX;
+      if(Math.abs(diff) > 50){
+        if(diff > 0) updateScene((currentIndex+1)%scenes.length);
+        else updateScene((currentIndex-1+scenes.length)%scenes.length);
+      }
+    });
+
+    function toggleMusic() {
+      if(musicPlaying){
+        bgMusic.pause(); btnMusic.textContent = '▶ 播放'; btnMusic.classList.remove('playing');
+        musicPlaying = false;
+      } else {
+        bgMusic.play().then(() => {
+          btnMusic.textContent = '⏸ 暂停'; btnMusic.classList.add('playing'); musicPlaying = true;
+        }).catch(() => {
+          alert('🎵 点击确定后，音乐将开始播放~');
+          bgMusic.play().then(() => {
+            btnMusic.textContent = '⏸ 暂停'; btnMusic.classList.add('playing'); musicPlaying = true;
+          });
+        });
+      }
+    }
+    window.toggleMusic = toggleMusic;
+
+    // 首次用户交互自动播放
+    document.addEventListener('click', function autoPlayOnce(){
+      if(!musicPlaying){
+        bgMusic.play().then(() => {
+          btnMusic.textContent = '⏸ 暂停'; btnMusic.classList.add('playing'); musicPlaying = true;
+        }).catch(() => {});
+      }
+    }, { once: true });
+
+    // 创建飘落花瓣
+    function createPetals(){
+      const container = document.getElementById('petalContainer');
+      const chars = ['🌸','💮','🏵️','✿','❀','🌷'];
+      for(let i=0; i<32; i++){
+        const petal = document.createElement('span');
+        petal.className = 'petal';
+        petal.textContent = chars[Math.floor(Math.random()*chars.length)];
+        petal.style.left = Math.random()*100+'%';
+        petal.style.fontSize = (Math.random()*14+12)+'px';
+        petal.style.animationDuration = (Math.random()*14+10)+'s';
+        petal.style.animationDelay = Math.random()*12+'s';
+        container.appendChild(petal);
+      }
+    }
+
+    createPetals();
+    updateScene(0);
+  </script>
+</body>
+</html>
